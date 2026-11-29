@@ -21,7 +21,7 @@ import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
   title: 'Membership',
-  description: 'Join the Owyhee Motorcycle Club. View 2026 membership pricing, requirements, and how to apply.',
+  description: 'Join the Owyhee Motorcycle Club. View 2027 membership pricing, requirements, and how to apply.',
 };
 
 const memberBenefits = [
@@ -46,7 +46,7 @@ export default function MembershipPage() {
           <Typography variant="h1" sx={{ fontSize: { xs: '2.5rem', md: '5rem' }, mb: 3 }}>Membership</Typography>
           <Typography color="text.secondary" sx={{ maxWidth: 620, fontSize: '1.1rem' }}>
             OMC membership gives you year-round access to one of Idaho&apos;s oldest motorsports facilities.
-            The 2026 season is open for applications.
+            The 2027 season is open for applications.
           </Typography>
         </Container>
       </Box>
@@ -169,7 +169,7 @@ export default function MembershipPage() {
           {/* Pricing table */}
           <Box sx={{ mb: 8 }}>
             <Typography variant="overline" sx={{ color: 'primary.main', letterSpacing: '0.2em', display: 'block', mb: 1 }}>
-              2026 Season
+              2027 Season
             </Typography>
             <Typography variant="h2" sx={{ mb: 4, fontSize: { xs: '2rem', md: '3rem' } }}>
               Membership Pricing
@@ -199,9 +199,9 @@ export default function MembershipPage() {
                     </TableHead>
                     <TableBody>
                       {[
-                        { cat: 'Working Household', mx: '$375', trials: '$200', hours: '20' },
-                        { cat: 'Additional Youth (11-21)', mx: '$100', trials: '$25', hours: '5' },
-                        { cat: 'Additional Adult (22+)', mx: '$200', trials: '$100', hours: '10' },
+                        { cat: 'Working Household', mx: '$430', trials: '$230', hours: '20' },
+                        { cat: 'Additional Youth (11-21)', mx: '$115', trials: '$30', hours: '5' },
+                        { cat: 'Additional Adult (22+)', mx: '$230', trials: '$115', hours: '10' },
                       ].map((row) => (
                         <TableRow key={row.cat} sx={{ '&:last-child td': { border: 0 } }}>
                           <TableCell sx={{ color: 'text.primary', fontSize: '0.875rem' }}>{row.cat}</TableCell>
@@ -232,9 +232,9 @@ export default function MembershipPage() {
                     </TableHead>
                     <TableBody>
                       {[
-                        { cat: 'Non-Working Household', mx: '$1,400', trials: '$1,000' },
-                        { cat: 'Additional Youth (11-21)', mx: '$350', trials: '$100' },
-                        { cat: 'Additional Adult (22+)', mx: '$700', trials: '$500' },
+                        { cat: 'Non-Working Household', mx: '$1,610', trials: '$1,150' },
+                        { cat: 'Additional Youth (11-21)', mx: '$402', trials: '$115' },
+                        { cat: 'Additional Adult (22+)', mx: '$805', trials: '$575' },
                       ].map((row) => (
                         <TableRow key={row.cat} sx={{ '&:last-child td': { border: 0 } }}>
                           <TableCell sx={{ color: 'text.primary', fontSize: '0.875rem' }}>{row.cat}</TableCell>
@@ -324,7 +324,7 @@ export default function MembershipPage() {
               <Box sx={{ display: 'flex', gap: 2, flexWrap: 'wrap', mb: 3 }}>
                 <Button
                   component="a"
-                  href="/files/membership-mx-2026.pdf"
+                  href="/files/membership-mx-2027.pdf"
                   download
                   variant="contained"
                   color="primary"
@@ -334,7 +334,7 @@ export default function MembershipPage() {
                 </Button>
                 <Button
                   component="a"
-                  href="/files/membership-trials-2026.pdf"
+                  href="/files/membership-trials-2027.pdf"
                   download
                   variant="contained"
                   color="primary"
