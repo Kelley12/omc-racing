@@ -3,6 +3,9 @@ name: Deploy to AWS
 on:
   push:
     branches: [master]
+    # Docs-only changes don't affect the site. Content (CMS) changes still deploy.
+    paths-ignore:
+      - '**.md'
   workflow_dispatch: # Allow manual triggers
 
 permissions:
@@ -37,6 +40,14 @@ jobs:
 
       - name: Install dependencies
         run: npm ci
+
+      - name: Cache Next.js build cache
+        uses: actions/cache@v4
+        with:
+          path: .next/cache
+          key: nextjs-${{ runner.os }}-${{ hashFiles('package-lock.json') }}-${{ hashFiles('app/**', 'components/**', 'lib/**', 'content/**', 'public/**', 'next.config.mjs') }}
+          restore-keys: |
+            nextjs-${{ runner.os }}-${{ hashFiles('package-lock.json') }}-
 
       - name: Compute build version
         # Exposed to the build as NEXT_PUBLIC_BUILD_VERSION (e.g. 2026.06.23-51655cb)
