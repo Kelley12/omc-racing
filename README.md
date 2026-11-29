@@ -308,13 +308,47 @@ Downloadable files (membership forms, rule books, schedules, etc.) are hosted in
 
 These are managed separately from the website — uploads do **not** go through Git or trigger a deploy.
 
-**To upload or replace a file:**
+**To upload or replace a file — Option A: AWS Console**
 
 1. Log into the AWS Console: `https://280553257669.signin.aws.amazon.com/console`
 2. Username: `omcracing-files-uploader`
 3. Navigate to **S3 → omcracing-files → files/**
 4. Click **Upload** and drag in the file
 5. The file is immediately available at `https://omcracing.com/files/your-filename.pdf`
+
+**Option B: AWS CLI**
+
+Configure credentials once (use the `omcracing-files-uploader` access keys):
+
+```bash
+aws configure --profile omcracing-files
+```
+
+Then upload, list, and (optionally) invalidate the CloudFront cache:
+
+```bash
+# Upload or replace a file
+aws s3 cp "your-filename.pdf" s3://omcracing-files/files/your-filename.pdf \
+  --content-type application/pdf --profile omcracing-files
+
+# List what's currently in the bucket
+aws s3 ls s3://omcracing-files/files/ --profile omcracing-files
+
+# Optional: force immediate refresh of an overwritten file (needs CloudFront permissions)
+aws cloudfront create-invalidation --distribution-id <DISTRIBUTION_ID> \
+  --paths "/files/your-filename.pdf" --profile omcracing-files
+```
+
+**Yearly membership forms — upload wizard**
+
+For the annual membership form rollover there is an interactive wizard that checks your AWS identity, validates the PDFs, uploads them as `membership-mx-<year>.pdf` and `membership-trials-<year>.pdf`, warns before overwriting, and optionally invalidates CloudFront:
+
+```bash
+./scripts/upload-membership-forms.sh --profile omcracing-files
+# add --dry-run to preview the AWS commands without uploading anything
+```
+
+Using new year-stamped filenames (e.g. `-2027`) avoids the 24-hour CloudFront cache entirely. Remember to update the links in `app/membership/page.tsx` to match.
 
 **To update a file already linked on the site** (e.g. a new year's membership form with the same filename), simply upload the new file with the same name — it overwrites the old one. CloudFront caches files for 24 hours, so the new version may take up to a day to propagate to all visitors. For an immediate update, contact the site developer to run a cache invalidation.
 
