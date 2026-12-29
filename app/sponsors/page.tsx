@@ -39,6 +39,7 @@ const bronzeSponsors = [
 
 const specialSponsors = [
   { name: 'Alpha Pest Control', url: 'https://alphahomepestcontrol.com', logo: '/images/sponsors/sponsor-alpha-home-pest.png' },
+  { name: 'Racer X', url: 'https://racerxonline.com', logo: '/images/sponsors/racer-x-shield.png' },
 ];
 
 // Shared logo tile styles
@@ -169,10 +170,10 @@ export default function SponsorsPage() {
 
           <Divider sx={{ mb: 8 }} />
 
-          {/* Special Sponsor */}
+          {/* Special Sponsors */}
           <Box sx={{ mb: 8 }}>
             <Typography variant="h2" sx={{ mb: 5, fontSize: { xs: '2rem', md: '3rem' } }}>
-              Special Partner
+              Special Partners
             </Typography>
             <Box sx={{ display: 'flex', gap: 3, flexWrap: 'wrap', justifyContent: 'center' }}>
               {specialSponsors.map((sponsor) => (
