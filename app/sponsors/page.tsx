@@ -10,6 +10,7 @@ import FavoriteIcon from '@mui/icons-material/Favorite';
 import EmailIcon from '@mui/icons-material/Email';
 import DownloadIcon from '@mui/icons-material/Download';
 import type { Metadata } from 'next';
+import { DONATION_URL } from '@/lib/links';
 
 export const metadata: Metadata = {
   title: 'Sponsors',
@@ -209,6 +210,30 @@ export default function SponsorsPage() {
               flagger vests, and sweeper bags!
             </Typography>
           </Box>
+
+          {/* Donation CTA */}
+          <Card sx={{ mb: 3, border: '1px solid rgba(255,255,255,0.12)' }}>
+            <CardContent sx={{ p: 4 }}>
+              <Typography variant="h4" sx={{ mb: 2, fontFamily: '"Barlow Condensed", sans-serif', fontSize: '1.75rem' }}>
+                Make a Donation
+              </Typography>
+              <Typography color="text.secondary" sx={{ mb: 3, maxWidth: 600 }}>
+                Want to help keep our historic facility running? Donations to the Owyhee Motorcycle
+                Club are accepted through Preservation Idaho.
+              </Typography>
+              <Button
+                component="a"
+                href={DONATION_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                variant="contained"
+                color="primary"
+                startIcon={<FavoriteIcon />}
+              >
+                Donate
+              </Button>
+            </CardContent>
+          </Card>
 
           {/* Become a sponsor CTA */}
           <Card sx={{ border: '1px solid rgba(255,255,255,0.12)', backgroundColor: 'rgba(77,142,247,0.1)' }}>

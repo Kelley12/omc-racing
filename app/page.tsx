@@ -11,9 +11,11 @@ import DirectionsBikeIcon from '@mui/icons-material/DirectionsBike';
 import NatureIcon from '@mui/icons-material/Nature';
 import CalendarMonthIcon from '@mui/icons-material/CalendarMonth';
 import GroupIcon from '@mui/icons-material/Group';
+import FavoriteIcon from '@mui/icons-material/Favorite';
 import ArrowForwardIcon from '@mui/icons-material/ArrowForward';
 import TrackStatusBanner from '@/components/TrackStatusBanner';
 import { getTrackStatus, getAllNewsPosts } from '@/lib/content';
+import { DONATION_URL } from '@/lib/links';
 
 // Diamond and Gold sponsors — shown on the homepage
 const titleSponsors = [
@@ -259,6 +261,35 @@ export default function HomePage() {
           </Container>
         </Box>
       )}
+
+      {/* Donate */}
+      <Box sx={{ py: { xs: 5, md: 6 }, borderTop: '1px solid', borderColor: 'divider' }}>
+        <Container maxWidth="lg">
+          <Box sx={{ display: 'flex', flexDirection: { xs: 'column', md: 'row' }, alignItems: 'center', justifyContent: 'space-between', gap: 3, textAlign: { xs: 'center', md: 'left' } }}>
+            <Box>
+              <Typography variant="h3" sx={{ mb: 1, fontSize: { xs: '1.75rem', md: '2.25rem' } }}>
+                Support the Club
+              </Typography>
+              <Typography color="text.secondary">
+                Help keep our historic facility running. Donations are accepted through Preservation Idaho.
+              </Typography>
+            </Box>
+            <Button
+              component="a"
+              href={DONATION_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              variant="contained"
+              color="primary"
+              size="large"
+              startIcon={<FavoriteIcon />}
+              sx={{ flexShrink: 0 }}
+            >
+              Donate
+            </Button>
+          </Box>
+        </Container>
+      </Box>
 
       {/* Sponsors */}
       <Box sx={{ py: { xs: 6, md: 8 }, backgroundColor: 'background.paper', borderTop: '1px solid', borderColor: 'divider' }}>

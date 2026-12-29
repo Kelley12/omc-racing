@@ -10,6 +10,7 @@ import FacebookIcon from '@mui/icons-material/Facebook';
 import InstagramIcon from '@mui/icons-material/Instagram';
 import LocationOnIcon from '@mui/icons-material/LocationOn';
 import EmailIcon from '@mui/icons-material/Email';
+import { DONATION_URL } from '@/lib/links';
 
 const footerLinks = [
   { label: 'Calendar', href: '/calendar' },
@@ -112,6 +113,20 @@ export default function Footer() {
                   {link.label}
                 </Link>
               ))}
+              <Link
+                href={DONATION_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                underline="none"
+                sx={{
+                  color: 'text.secondary',
+                  fontSize: '0.875rem',
+                  '&:hover': { color: 'primary.main' },
+                  transition: 'color 0.2s',
+                }}
+              >
+                Donate
+              </Link>
             </Box>
           </Grid>
 
