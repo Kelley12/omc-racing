@@ -137,7 +137,7 @@ export default function CalendarPage() {
       return;
     }
 
-    fetchUpcomingEvents(calendarId, apiKey, 20)
+    fetchUpcomingEvents(calendarId, apiKey, 50)
       .then(setEvents)
       .catch((err) => setError(err.message))
       .finally(() => setLoading(false));
